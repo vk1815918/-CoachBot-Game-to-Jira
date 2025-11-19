@@ -1,0 +1,25 @@
+modules:
+  jira:issuePanel:
+    - key: coachbot-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: coachbot
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/4f6ec381-2c73-4418-8981-a96196516b22
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
